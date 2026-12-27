@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Password Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="logo">🔐</div>
+            <h1>Password Generator</h1>
+            <p>Create strong and secure passwords instantly.</p>
+        </header>
+
+        <section class="generator-card">
+
+            <form id="passwordForm">
+
+                <div class="length-section">
+                    <label for="length">Password Length</label>
+
+                    <div class="length-input">
+                        <input
+                            type="range"
+                            id="length"
+                            min="1"
+                            max="128"
+                            value="16"
+                        >
+
+                        <span id="lengthValue">16</span>
+                    </div>
+                </div>
+
+                <div class="options-section">
+
+                    <h3>Character Options</h3>
+
+                    <label class="option">
+                        <span>Uppercase Letters (A-Z)</span>
+                        <input type="checkbox" id="uppercase" checked>
+                    </label>
+
+                    <label class="option">
+                        <span>Lowercase Letters (a-z)</span>
+                        <input type="checkbox" id="lowercase" checked>
+                    </label>
+
+                    <label class="option">
+                        <span>Numbers (0-9)</span>
+                        <input type="checkbox" id="numbers" checked>
+                    </label>
+
+                    <label class="option">
+                        <span>Symbols (!@#$...)</span>
+                        <input type="checkbox" id="symbols">
+                    </label>
+
+                </div>
+
+                <button type="submit" id="generateBtn">
+                    Generate Password
+                </button>
+
+            </form>
+
+            <div class="result-section">
+
+                <h3>Your Password</h3>
+
+                <div class="password-box">
+                    <input
+                        type="text"
+                        id="password"
+                        placeholder="Your password will appear here"
+                        readonly
+                    >
+
+                    <button type="button" id="copyBtn">
+                        Copy
+                    </button>
+                </div>
+
+                <div class="strength-section">
+                    <div class="strength-heading">
+                        <span>Password Strength</span>
+                        <span id="strengthText">Not generated</span>
+                    </div>
+
+                    <div class="strength-track">
+                        <div id="strengthBar"></div>
+                    </div>
+                </div>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Generate smart. Stay secure. 🔒</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
